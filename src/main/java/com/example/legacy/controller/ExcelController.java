@@ -16,9 +16,9 @@ import java.util.List;
 /**
  * REST controller for Excel import/export endpoints.
  *
- * <p>TODO [FESOD-MIGRATE]: No changes needed in this file —
- * the controller only depends on ExcelService, not on FastExcel directly.
- * All migration work is in ExcelService and the model/listener classes.
+ * <p>This controller did not require any migration because it only
+ * depends on `ExcelService`. The migration was performed in service,
+ * model, and listener classes.
  */
 @Slf4j
 @RestController

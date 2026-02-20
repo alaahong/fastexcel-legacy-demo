@@ -3,7 +3,7 @@ package com.example.legacy.service;
 import com.example.legacy.listener.UserDataListener;
 import com.example.legacy.model.OrderData;
 import com.example.legacy.model.UserData;
-import org.apache.fesod.excel.FastExcel;
+import org.apache.fesod.sheet.FesodSheet;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -20,12 +20,8 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Tests for ExcelService demonstrating read/write round-trips.
  *
- * <p>TODO [FESOD-MIGRATE]: Replace:
- * <ul>
- *   <li>import cn.idev.excel.FastExcel -> import org.apache.fesod.sheet.FesodSheet</li>
- *   <li>FastExcel.read(...) -> FesodSheet.read(...)</li>
- *   <li>FastExcel.write(...) -> FesodSheet.write(...)</li>
- * </ul>
+ * <p>This test has been updated for Fesod: imports and static calls now use
+ * `FesodSheet` instead of `FastExcel`.
  */
 class ExcelServiceTest {
 
@@ -44,9 +40,9 @@ class ExcelServiceTest {
         service.exportUsersToFile(filePath, original);
 
         // THEN: re-import and verify row count
-        // TODO [FESOD-MIGRATE]: FastExcel.read -> FesodSheet.read
+        // migrated to FesodSheet.read
         UserDataListener listener = new UserDataListener();
-        FastExcel.read(filePath, UserData.class, listener).sheet().doRead();
+        FesodSheet.read(filePath, UserData.class, listener).sheet().doRead();
 
         assertEquals(5, listener.getCachedData().size(), "Should have imported 5 rows");
     }
@@ -65,8 +61,8 @@ class ExcelServiceTest {
         List<UserData> original = buildUsers(3);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
-        // TODO [FESOD-MIGRATE]: FastExcel.write -> FesodSheet.write
-        FastExcel.write(out, UserData.class).sheet("test").doWrite(original);
+        // migrated to FesodSheet.write
+        FesodSheet.write(out, UserData.class).sheet("test").doWrite(original);
 
         // WHEN: import from the same byte array
         ByteArrayInputStream in = new ByteArrayInputStream(out.toByteArray());
@@ -79,8 +75,8 @@ class ExcelServiceTest {
         List<UserData> original = buildUsers(20);
         String filePath = tempDir.resolve("big.xlsx").toString();
 
-        // TODO [FESOD-MIGRATE]: FastExcel.write -> FesodSheet.write
-        FastExcel.write(filePath, UserData.class).sheet("Sheet1").doWrite(original);
+        // migrated to FesodSheet.write
+        FesodSheet.write(filePath, UserData.class).sheet("Sheet1").doWrite(original);
 
         // WHEN: preview with limit of 5
         List<UserData> preview = service.previewUsers(filePath, 5);

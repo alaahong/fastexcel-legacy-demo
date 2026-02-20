@@ -2,8 +2,8 @@ package com.example.legacy.listener;
 
 import com.example.legacy.model.UserData;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.fesod.excel.context.AnalysisContext;
-import org.apache.fesod.excel.read.listener.ReadListener;
+import org.apache.fesod.sheet.context.AnalysisContext;
+import org.apache.fesod.sheet.read.listener.ReadListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,15 +11,8 @@ import java.util.List;
 /**
  * Listener for reading UserData from Excel.
  *
- * <p>TODO [FESOD-MIGRATE]: Replace imports:
- * <ul>
- *   <li>cn.idev.excel.context.AnalysisContext
- *       -> org.apache.fesod.sheet.context.AnalysisContext</li>
- *   <li>cn.idev.excel.read.listener.ReadListener
- *       -> org.apache.fesod.sheet.read.listener.ReadListener</li>
- * </ul>
- * The method signatures and logic stay exactly the same.
- */
+ * <p>The imports have been updated to `org.apache.fesod.sheet.*` and the
+ * implementation remains unchanged. */
 @Slf4j
 public class UserDataListener implements ReadListener<UserData> {
 

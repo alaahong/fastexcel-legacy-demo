@@ -2,8 +2,8 @@ package com.example.legacy.listener;
 
 import com.example.legacy.model.OrderData;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.fesod.excel.context.AnalysisContext;
-import org.apache.fesod.excel.event.SyncReadListener;
+import org.apache.fesod.sheet.context.AnalysisContext;
+import org.apache.fesod.sheet.event.SyncReadListener;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -12,13 +12,8 @@ import java.util.ArrayList;
  * Synchronous listener for reading OrderData — collects all rows in memory.
  * Suitable for small files only.
  *
- * <p>TODO [FESOD-MIGRATE]: Replace imports:
- * <ul>
- *   <li>cn.idev.excel.context.AnalysisContext
- *       -> org.apache.fesod.sheet.context.AnalysisContext</li>
- *   <li>cn.idev.excel.event.SyncReadListener
- *       -> org.apache.fesod.sheet.event.SyncReadListener</li>
- * </ul>
+ * <p>The imports have been updated to `org.apache.fesod.sheet.*`; the
+ * listener behavior is unchanged.
  */
 @Slf4j
 public class OrderDataListener extends SyncReadListener {

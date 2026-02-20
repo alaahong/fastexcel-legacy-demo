@@ -4,19 +4,18 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.apache.fesod.excel.annotation.ExcelProperty;
-import org.apache.fesod.excel.annotation.format.DateTimeFormat;
-import org.apache.fesod.excel.annotation.format.NumberFormat;
-import org.apache.fesod.excel.annotation.write.style.ColumnWidth;
+import org.apache.fesod.sheet.annotation.ExcelProperty;
+import org.apache.fesod.sheet.annotation.format.DateTimeFormat;
+import org.apache.fesod.sheet.annotation.format.NumberFormat;
+import org.apache.fesod.sheet.annotation.write.style.ColumnWidth;
 
 import java.util.Date;
 
 /**
  * Demo model showcasing date and number formatting annotations.
  *
- * <p>TODO [FESOD-MIGRATE]: Replace all cn.idev.excel.annotation.format imports with
- * org.apache.fesod.sheet.annotation equivalents.
- * The annotation class names stay the same, only the package changes.
+ * <p>This demo model uses Fesod-formatting annotations; imports were
+ * updated to `org.apache.fesod.sheet.annotation.*` packages.
  */
 @Data
 @Builder

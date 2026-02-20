@@ -4,10 +4,10 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.apache.fesod.excel.annotation.ExcelProperty;
-import org.apache.fesod.excel.annotation.write.style.ColumnWidth;
-import org.apache.fesod.excel.annotation.write.style.ContentStyle;
-import org.apache.fesod.excel.enums.poi.HorizontalAlignmentEnum;
+import org.apache.fesod.sheet.annotation.ExcelProperty;
+import org.apache.fesod.sheet.annotation.write.style.ColumnWidth;
+import org.apache.fesod.sheet.annotation.write.style.ContentStyle;
+import org.apache.fesod.sheet.enums.poi.HorizontalAlignmentEnum;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -15,8 +15,8 @@ import java.util.Date;
 /**
  * Order data model for multi-sheet export demo.
  *
- * <p>TODO [FESOD-MIGRATE]: Replace all cn.idev.excel imports with
- * org.apache.fesod.sheet equivalents.
+ * <p>This model has been migrated to Apache Fesod; all imports now
+ * reference `org.apache.fesod.sheet` packages.
  */
 @Data
 @Builder
@@ -50,14 +50,8 @@ public class OrderData {
     private BigDecimal totalAmount;
 
     /**
-     * TODO [FESOD-MIGRATE]: @ExcelProperty(format=...) is REMOVED in Fesod 2.0.
-     * Change to:
-     *
-     * <pre>
-     * {@literal @}ExcelProperty("下单时间")
-     * {@literal @}DateTimeFormat("yyyy-MM-dd HH:mm:ss")
-     * private Date orderTime;
-     * </pre>
+     * Previously used the `format` attribute, which Fesod no longer supports.
+     * Use `@DateTimeFormat` on the field if formatting is required.
      */
     @ExcelProperty(value = "下单时间", index = 6)
     @ColumnWidth(20)

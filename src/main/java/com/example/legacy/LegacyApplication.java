@@ -5,8 +5,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * Legacy application entry point.
- * This project uses FastExcel (cn.idev.excel) and needs to be migrated
- * to Apache Fesod (org.apache.fesod.sheet).
+ * The FastExcel dependency has been migrated to Apache Fesod
+ * (`org.apache.fesod.sheet` namespace).
  *
  * <p>Migration guide: https://github.com/apache/fesod
  */

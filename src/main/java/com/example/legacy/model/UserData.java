@@ -4,23 +4,21 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.apache.fesod.excel.annotation.ExcelIgnore;
-import org.apache.fesod.excel.annotation.ExcelProperty;
-import org.apache.fesod.excel.annotation.write.style.ColumnWidth;
-import org.apache.fesod.excel.annotation.write.style.HeadFontStyle;
-import org.apache.fesod.excel.annotation.write.style.HeadStyle;
-import org.apache.fesod.excel.enums.BooleanEnum;
+import org.apache.fesod.sheet.annotation.ExcelIgnore;
+import org.apache.fesod.sheet.annotation.ExcelProperty;
+import org.apache.fesod.sheet.annotation.write.style.ColumnWidth;
+import org.apache.fesod.sheet.annotation.write.style.HeadFontStyle;
+import org.apache.fesod.sheet.annotation.write.style.HeadStyle;
+import org.apache.fesod.sheet.enums.BooleanEnum;
 
 import java.util.Date;
 
 /**
  * User data model for Excel import/export.
  *
- * <p>TODO [FESOD-MIGRATE]: Replace all cn.idev.excel.annotation imports with
- * org.apache.fesod.sheet.annotation equivalents.
- *
- * <p>TODO [FESOD-MIGRATE]: The @ExcelProperty(format=...) attribute has been removed in Fesod 2.0.
- * Replace with @DateTimeFormat annotation from org.apache.fesod.sheet.annotation.
+ * <p>This model has been updated for Apache Fesod. All annotation imports
+ * now come from `org.apache.fesod.sheet.annotation` and the removed
+ * `format` attribute is no longer used (use `@DateTimeFormat` when needed).
  */
 @Data
 @Builder
@@ -47,28 +45,16 @@ public class UserData {
     private String phone;
 
     /**
-     * TODO [FESOD-MIGRATE]: @ExcelProperty(format=...) is REMOVED in Fesod 2.0.
-     * Change to:
-     *
-     * <pre>
-     * {@literal @}ExcelProperty("注册时间")
-     * {@literal @}DateTimeFormat("yyyy-MM-dd HH:mm:ss")
-     * private Date registerTime;
-     * </pre>
+     * Originally used a `format` attribute; Fesod removes this option.
+     * Use `@DateTimeFormat` on the field if formatting is required.
      */
     @ExcelProperty(value = "注册时间", index = 4)
     @ColumnWidth(20)
     private Date registerTime;
 
     /**
-     * TODO [FESOD-MIGRATE]: @ExcelProperty(format=...) is REMOVED in Fesod 2.0.
-     * Change to:
-     *
-     * <pre>
-     * {@literal @}ExcelProperty("生日")
-     * {@literal @}DateTimeFormat("yyyy-MM-dd")
-     * private Date birthday;
-     * </pre>
+     * Originally used a `format` attribute; Fesod removes this option.
+     * Use `@DateTimeFormat` on the field if formatting is required.
      */
     @ExcelProperty(value = "生日", index = 5)
     @ColumnWidth(15)

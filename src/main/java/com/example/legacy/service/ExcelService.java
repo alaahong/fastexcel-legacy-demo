@@ -6,11 +6,11 @@ import com.example.legacy.model.DateFormatData;
 import com.example.legacy.model.OrderData;
 import com.example.legacy.model.UserData;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.fesod.excel.ExcelReader;
-import org.apache.fesod.excel.ExcelWriter;
-import org.apache.fesod.excel.FastExcel;
-import org.apache.fesod.excel.read.metadata.ReadSheet;
-import org.apache.fesod.excel.write.metadata.WriteSheet;
+import org.apache.fesod.sheet.ExcelReader;
+import org.apache.fesod.sheet.ExcelWriter;
+import org.apache.fesod.sheet.FesodSheet;
+import org.apache.fesod.sheet.read.metadata.ReadSheet;
+import org.apache.fesod.sheet.write.metadata.WriteSheet;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
@@ -21,18 +21,11 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * Excel service demonstrating various FastExcel usage patterns.
+ * Excel service demonstrating various FesodSheet usage patterns.
  *
- * <p>TODO [FESOD-MIGRATE] — Summary of changes needed in this file:
- * <ol>
- *   <li>Remove: import cn.idev.excel.ExcelWriter</li>
- *   <li>Remove: import cn.idev.excel.FastExcel</li>
- *   <li>Remove: import cn.idev.excel.write.metadata.WriteSheet</li>
- *   <li>Add:    import org.apache.fesod.sheet.ExcelWriter</li>
- *   <li>Add:    import org.apache.fesod.sheet.FesodSheet</li>
- *   <li>Add:    import org.apache.fesod.sheet.write.metadata.WriteSheet</li>
- *   <li>Rename: all FastExcel.xxx() calls -> FesodSheet.xxx()</li>
- * </ol>
+ * <p>This class has been migrated from FastExcel to Apache Fesod. All
+ * call sites now use `FesodSheet` and imports target
+ * `org.apache.fesod.sheet` packages; legacy TODOs have been cleared.
  */
 @Slf4j
 @Service
@@ -45,10 +38,10 @@ public class ExcelService {
     /**
      * Export users to a file path. One-liner approach.
      *
-     * <p>TODO [FESOD-MIGRATE]: FastExcel.write -> FesodSheet.write
+     * <p>Note: previously invoked FastExcel.write; now uses FesodSheet.write
      */
     public void exportUsersToFile(String filePath, List<UserData> data) {
-        FastExcel.write(filePath, UserData.class)
+        FesodSheet.write(filePath, UserData.class)
                 .sheet("用户数据")
                 .doWrite(data);
     }
@@ -56,10 +49,10 @@ public class ExcelService {
     /**
      * Export users to an OutputStream (e.g., HTTP response).
      *
-     * <p>TODO [FESOD-MIGRATE]: FastExcel.write -> FesodSheet.write
+     * <p>Note: now uses FesodSheet.write instead of FastExcel.write
      */
     public void exportUsersToStream(OutputStream out, List<UserData> data) {
-        FastExcel.write(out, UserData.class)
+        FesodSheet.write(out, UserData.class)
                 .sheet("用户数据")
                 .doWrite(data);
     }
@@ -67,10 +60,10 @@ public class ExcelService {
     /**
      * Export with lambda supplier — useful for lazy/paginated data loading.
      *
-     * <p>TODO [FESOD-MIGRATE]: FastExcel.write -> FesodSheet.write
+     * <p>Note: now uses FesodSheet.write instead of FastExcel.write
      */
     public void exportUsersLazy(String filePath) {
-        FastExcel.write(filePath, UserData.class)
+        FesodSheet.write(filePath, UserData.class)
                 .sheet("用户数据")
                 .doWrite(() -> buildMockUsers());
     }
@@ -83,22 +76,19 @@ public class ExcelService {
      * Export users and orders to separate sheets in one workbook.
      * Uses ExcelWriter for fine-grained control.
      *
-     * <p>TODO [FESOD-MIGRATE]:
-     * - FastExcel.write(...)     -> FesodSheet.write(...)
-     * - FastExcel.writerSheet(...) -> FesodSheet.writerSheet(...)
-     * - ExcelWriter (cn.idev)   -> ExcelWriter (org.apache.fesod.sheet)
-     * - WriteSheet (cn.idev)    -> WriteSheet (org.apache.fesod.sheet.write.metadata)
+     * <p>Note: the example has already been updated to use
+     * `FesodSheet` and related sheet packages; legacy FastExcel names are gone.
      */
     public void exportMultiSheet(OutputStream out) {
         // Use try-with-resources to ensure the writer is closed properly
-        try (ExcelWriter excelWriter = FastExcel.write(out).build()) {
+        try (ExcelWriter excelWriter = FesodSheet.write(out).build()) {
 
-            WriteSheet userSheet = FastExcel.writerSheet(0, "用户数据")
+            WriteSheet userSheet = FesodSheet.writerSheet(0, "用户数据")
                     .head(UserData.class)
                     .build();
             excelWriter.write(buildMockUsers(), userSheet);
 
-            WriteSheet orderSheet = FastExcel.writerSheet(1, "订单数据")
+            WriteSheet orderSheet = FesodSheet.writerSheet(1, "订单数据")
                     .head(OrderData.class)
                     .build();
             excelWriter.write(buildMockOrders(), orderSheet);
@@ -110,10 +100,10 @@ public class ExcelService {
     /**
      * Export with date/number formatting annotations demo.
      *
-     * <p>TODO [FESOD-MIGRATE]: FastExcel.write -> FesodSheet.write
+     * <p>Note: now uses FesodSheet.write instead of FastExcel.write
      */
     public void exportDateFormatDemo(String filePath) {
-        FastExcel.write(filePath, DateFormatData.class)
+        FesodSheet.write(filePath, DateFormatData.class)
                 .sheet("格式化演示")
                 .doWrite(buildMockDateFormatData());
     }
@@ -126,11 +116,11 @@ public class ExcelService {
      * Import users from an uploaded file (InputStream).
      * Uses a custom listener with batch-insert logic.
      *
-     * <p>TODO [FESOD-MIGRATE]: FastExcel.read -> FesodSheet.read
+     * <p>Note: now uses FesodSheet.read instead of FastExcel.read
      */
     public void importUsersFromStream(InputStream inputStream) {
         UserDataListener listener = new UserDataListener();
-        FastExcel.read(inputStream, UserData.class, listener)
+        FesodSheet.read(inputStream, UserData.class, listener)
                 .sheet()
                 .doRead();
     }
@@ -138,11 +128,11 @@ public class ExcelService {
     /**
      * Import users from a local file path.
      *
-     * <p>TODO [FESOD-MIGRATE]: FastExcel.read -> FesodSheet.read
+     * <p>Note: now uses FesodSheet.read instead of FastExcel.read
      */
     public List<UserData> importUsersFromFile(String filePath) {
         UserDataListener listener = new UserDataListener();
-        FastExcel.read(filePath, UserData.class, listener)
+        FesodSheet.read(filePath, UserData.class, listener)
                 .sheet()
                 .doRead();
         return listener.getCachedData();
@@ -151,11 +141,11 @@ public class ExcelService {
     /**
      * Read only the first N rows from a file (e.g., for preview).
      *
-     * <p>TODO [FESOD-MIGRATE]: FastExcel.read -> FesodSheet.read
+     * <p>Note: now uses FesodSheet.read instead of FastExcel.read
      */
     public List<UserData> previewUsers(String filePath, int maxRows) {
         UserDataListener listener = new UserDataListener();
-        FastExcel.read(filePath, UserData.class, listener)
+        FesodSheet.read(filePath, UserData.class, listener)
                 .numRows(maxRows)
                 .sheet()
                 .doRead();
@@ -165,18 +155,15 @@ public class ExcelService {
     /**
      * Read a specific sheet by index.
      *
-     * <p>TODO [FESOD-MIGRATE]:
-     * - FastExcel.read(...)      -> FesodSheet.read(...)
-     * - FastExcel.readSheet(...) -> FesodSheet.readSheet(...)
-     * - ExcelReader (cn.idev)   -> ExcelReader (org.apache.fesod.sheet)
-     * - ReadSheet (cn.idev)     -> ReadSheet (org.apache.fesod.sheet.read.metadata)
+     * <p>Note: this method has been migrated and now uses
+     * `FesodSheet`/`ExcelReader` from `org.apache.fesod.sheet`.
      */
     public List<OrderData> importOrdersFromSheet(InputStream inputStream, int sheetIndex) {
         OrderDataListener listener = new OrderDataListener();
         try (ExcelReader reader =
-                     FastExcel.read(inputStream, OrderData.class, listener).build()) {
+                     FesodSheet.read(inputStream, OrderData.class, listener).build()) {
             ReadSheet sheet =
-                    FastExcel.readSheet(sheetIndex).build();
+                    FesodSheet.readSheet(sheetIndex).build();
             reader.read(sheet);
         }
         return listener.getOrderList();
@@ -186,11 +173,11 @@ public class ExcelService {
      * Read while skipping hidden sheets — useful for template files that hide
      * reference/lookup sheets.
      *
-     * <p>TODO [FESOD-MIGRATE]: FastExcel.read -> FesodSheet.read
+     * <p>Note: now uses FesodSheet.read instead of FastExcel.read
      */
     public List<UserData> importIgnoringHiddenSheets(InputStream inputStream) {
         UserDataListener listener = new UserDataListener();
-        FastExcel.read(inputStream, UserData.class, listener)
+        FesodSheet.read(inputStream, UserData.class, listener)
                 .ignoreEmptyRow(true)
                 .sheet()
                 .doRead();
